@@ -68,8 +68,15 @@ export type ButtonVariant = 'ghost' | 'primary' | 'secondary';
             cursor: pointer;
             transition:
                 background-color 0.2s ease,
+                color 0.2s ease,
                 opacity 0.2s ease,
                 transform 0.1s ease;
+        }
+
+        .btn__content {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .btn--full {
@@ -107,6 +114,10 @@ export type ButtonVariant = 'ghost' | 'primary' | 'secondary';
             color: #ffffff;
         }
 
+        .btn--ghost:hover:not(:disabled) .btn__icon {
+            filter: brightness(0) invert(1);
+        }
+
         .btn:active:not(:disabled) {
             transform: scale(0.98);
         }
@@ -120,6 +131,7 @@ export type ButtonVariant = 'ghost' | 'primary' | 'secondary';
             width: 18px;
             height: 18px;
             object-fit: contain;
+            transition: filter 0.2s ease;
         }
 
         .btn__spinner {

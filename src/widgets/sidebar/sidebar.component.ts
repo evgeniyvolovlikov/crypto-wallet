@@ -107,11 +107,17 @@ import {ButtonComponent} from '../../shared/ui/button/button.component';
                     type="button"
                     variant="ghost"
                     [fullWidth]="true"
-                    iconUrl="/icons/logout.svg"
                     class="logout-btn"
                     (click)="onLogout()"
                 >
-                    Выход
+                    <img
+                        src="/icons/logout.svg"
+                        alt=""
+                        class="nav-item__icon"
+                        width="18"
+                        height="18"
+                    />
+                    <span>Выход</span>
                 </app-button>
             </div>
         </aside>

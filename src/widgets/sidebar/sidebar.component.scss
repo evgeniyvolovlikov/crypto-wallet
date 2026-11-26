@@ -79,6 +79,8 @@ $sidebar-width: 240px;
 
     &__bottom {
         padding-top: 16px;
+        display: flex;
+        align-items: center;
     }
 
     /* Мобильная шторка */
