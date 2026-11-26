@@ -1,15 +1,14 @@
 import {Component} from '@angular/core';
+import {RouterOutlet} from '@angular/router';
 import {TuiRoot} from '@taiga-ui/core';
-
-import {PublicLayoutComponent} from '../layouts/public/public-layout.component';
 
 @Component({
     standalone: true,
     selector: 'app-root',
-    imports: [PublicLayoutComponent, TuiRoot],
+    imports: [RouterOutlet, TuiRoot],
     template: `
         <tui-root>
-            <app-public-layout />
+            <router-outlet />
         </tui-root>
     `,
 })

@@ -1,0 +1,242 @@
+$bg-sidebar: #232732;
+$accent-blue: #4378ff;
+$accent-blue-hover: #3567e6;
+$text-primary: #ffffff;
+$text-muted: #7c8296;
+$hover-bg: rgba(255, 255, 255, 0.05);
+$sidebar-width: 240px;
+
+:host {
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Логотип */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: $text-primary;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+
+    &__icon {
+        flex-shrink: 0;
+        object-fit: contain;
+    }
+}
+
+/* Сайдбар (десктоп) */
+.sidebar {
+    width: $sidebar-width;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    background-color: $bg-sidebar;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 16px 24px;
+    z-index: 100;
+    transition: transform 0.25s ease;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px 36px;
+    }
+
+    &__close {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: transparent;
+        border: none;
+        border-radius: 8px;
+        color: $text-muted;
+        font-size: 18px;
+        cursor: pointer;
+        transition:
+            color 0.2s ease,
+            background-color 0.2s ease;
+
+        &:hover {
+            color: $text-primary;
+            background-color: $hover-bg;
+        }
+    }
+
+    &__nav {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__bottom {
+        padding-top: 16px;
+    }
+
+    /* Мобильная шторка */
+    @media (max-width: 768px) {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 260px;
+        transform: translateX(-100%);
+        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.35);
+
+        &.is-open {
+            transform: translateX(0);
+        }
+
+        &__close {
+            display: inline-flex;
+        }
+    }
+}
+
+/* Пункты меню */
+.nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: $text-muted;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+
+    &__icon {
+        flex-shrink: 0;
+        object-fit: contain;
+        opacity: 0.7;
+        transition:
+            opacity 0.2s ease,
+            filter 0.2s ease;
+    }
+
+    /* При наведении: белый текст и белая иконка */
+    &:hover:not(&--active) {
+        color: $text-primary;
+        background-color: $hover-bg;
+
+        .nav-item__icon {
+            opacity: 1;
+            filter: brightness(0) invert(1);
+        }
+    }
+
+    /* Активный пункт: синяя кнопка, белый текст и белая иконка */
+    &--active {
+        background-color: $accent-blue;
+        color: $text-primary;
+        box-shadow: 0 4px 14px rgba(67, 120, 255, 0.3);
+
+        &:hover {
+            background-color: $accent-blue-hover;
+        }
+
+        .nav-item__icon {
+            opacity: 1;
+            filter: brightness(0) invert(1);
+        }
+    }
+
+    &--logout {
+        justify-content: flex-start;
+    }
+}
+
+/* Мобильная верхняя панель */
+.mobile-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background-color: $bg-sidebar;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    @media (max-width: 768px) {
+        display: flex;
+    }
+}
+
+.burger-btn {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: $hover-bg;
+    }
+
+    span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: $text-primary;
+        border-radius: 2px;
+    }
+}
+
+/* Затемнение фона на мобильных */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(11, 13, 18, 0.65);
+    backdrop-filter: blur(2px);
+    z-index: 90;
+
+    &.is-visible {
+        display: block;
+    }
+}
+.logout-btn ::ng-deep .btn {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: $text-muted;
+
+    .btn__icon {
+        opacity: 0.7;
+        transition:
+            opacity 0.2s ease,
+            filter 0.2s ease;
+    }
+
+    &:hover:not(:disabled) {
+        color: $text-primary;
+        background-color: $hover-bg;
+
+        .btn__icon {
+            opacity: 1;
+            filter: brightness(0) invert(1);
+        }
+    }
+}
