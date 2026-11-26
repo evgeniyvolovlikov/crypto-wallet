@@ -1,4 +1,10 @@
-import {NgOptimizedImage, UpperCasePipe} from '@angular/common';
+import {
+    CurrencyPipe,
+    DecimalPipe,
+    NgOptimizedImage,
+    PercentPipe,
+    UpperCasePipe,
+} from '@angular/common';
 import {ChangeDetectionStrategy, Component, input} from '@angular/core';
 
 import {type IAssetModel} from '../../shared/types/assets.types';
@@ -6,7 +12,7 @@ import {type IAssetModel} from '../../shared/types/assets.types';
 @Component({
     standalone: true,
     selector: 'app-assets-list',
-    imports: [NgOptimizedImage, UpperCasePipe],
+    imports: [CurrencyPipe, DecimalPipe, NgOptimizedImage, PercentPipe, UpperCasePipe],
     template: `
         @if (data(); as asset) {
             <div class="asset__card">
@@ -31,17 +37,20 @@ import {type IAssetModel} from '../../shared/types/assets.types';
                 </div>
 
                 <div class="asset__value">
-                    {{ asset.value }} {{ asset.assetId | uppercase }}
+                    {{ asset.value | number: '1.0-6' }} {{ asset.assetId | uppercase }}
                 </div>
 
-                <div class="fiat__value">{{ asset.valueInFiat }} $</div>
+                <div class="fiat__value">
+                    {{ asset.valueInFiat | currency: 'USD' : 'symbol' : '1.0-2' }}
+                </div>
 
                 <div
                     class="asset__rate"
                     [class.asset__rate--success]="asset.rateChange > 0"
                     [class.asset__rate--danger]="asset.rateChange < 0"
                 >
-                    {{ asset.rateChange > 0 ? '+' : '' }}{{ asset.rateChange }} %
+                    {{ asset.rateChange > 0 ? '+' : ''
+                    }}{{ asset.rateChange / 100 | percent: '1.2-2' }}
                 </div>
 
                 <div class="asset__rate-change">
@@ -49,15 +58,15 @@ import {type IAssetModel} from '../../shared/types/assets.types';
                         @if (asset.rateChange > 0) {
                             <img
                                 ngSrc="/icons/up.svg"
-                                width="15"
-                                height="15"
+                                width="12"
+                                height="6"
                                 alt="up"
                             />
                         } @else if (asset.rateChange < 0) {
                             <img
                                 ngSrc="/icons/down.svg"
-                                width="15"
-                                height="15"
+                                width="12"
+                                height="6"
                                 alt="down"
                             />
                         }
