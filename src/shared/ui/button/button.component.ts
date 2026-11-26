@@ -1,11 +1,14 @@
 import {ChangeDetectionStrategy, Component, input} from '@angular/core';
 
+import {ButtonIconDirective} from '../../directives/button-icon.directive';
+
 export type ButtonType = 'button' | 'reset' | 'submit';
 export type ButtonVariant = 'ghost' | 'primary' | 'secondary';
 
 @Component({
     standalone: true,
     selector: 'app-button',
+    imports: [ButtonIconDirective],
     template: `
         <button
             class="btn"
@@ -23,10 +26,12 @@ export type ButtonVariant = 'ghost' | 'primary' | 'secondary';
                 ></span>
             }
 
-            @if (iconUrl() && !loading()) {
+            @if ((iconUrl() || activeIconUrl()) && !loading()) {
                 <img
                     class="btn__icon"
-                    [src]="iconUrl()"
+                    [appButtonIcon]="active()"
+                    [url]="iconUrl()"
+                    [activeUrl]="activeIconUrl()"
                     width="18"
                     height="18"
                     alt=""
@@ -142,4 +147,6 @@ export class ButtonComponent {
     public readonly loading = input<boolean>(false);
     public readonly fullWidth = input<boolean>(false);
     public readonly iconUrl = input<string | null>(null);
+    public readonly activeIconUrl = input<string | null>(null);
+    public readonly active = input<boolean>(false);
 }
