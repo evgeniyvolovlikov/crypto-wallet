@@ -16,6 +16,18 @@ export type InputType = 'email' | 'password' | 'text';
     imports: [FormsModule],
     template: `
         <div class="form__control">
+            @if (iconUrl()) {
+                <div class="form__icon">
+                    <img
+                        class="form__icon--image"
+                        [src]="iconUrl()"
+                        width="20"
+                        height="20"
+                        alt=""
+                    />
+                </div>
+            }
+
             <input
                 class="form__input"
                 [type]="resolvedType()"
@@ -46,28 +58,27 @@ export type InputType = 'email' | 'password' | 'text';
                     />
                 </button>
             }
-
-            @if (iconUrl() && type() !== 'password') {
-                <div class="form__icon">
-                    <img
-                        class="form__icon--image"
-                        [src]="iconUrl()"
-                        width="20"
-                        height="20"
-                        alt="icon"
-                    />
-                </div>
-            }
         </div>
     `,
     styles: `
+        :host {
+            display: block;
+            width: 100%;
+        }
+
         .form__control {
             display: flex;
             align-items: center;
             gap: 8px;
             background-color: #2b2f3a;
+            border: 1px solid transparent;
             border-radius: 12px;
             padding: 0 12px;
+            transition: border-color 0.2s ease;
+        }
+
+        .form__control:focus-within {
+            border-color: #4f7df3;
         }
 
         .form__input {
@@ -75,7 +86,7 @@ export type InputType = 'email' | 'password' | 'text';
             min-width: 0;
             background-color: transparent;
             padding: 16px 0;
-            color: #b0b0b0;
+            color: #ffffff;
             border: none;
             outline: none;
             font-size: 16px;
@@ -84,6 +95,11 @@ export type InputType = 'email' | 'password' | 'text';
         .form__input::placeholder {
             color: #b0b0b0;
             opacity: 0.7;
+        }
+
+        .form__input:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         .form__icon,
@@ -113,7 +129,6 @@ export type InputType = 'email' | 'password' | 'text';
         }
 
         .form__toggle:hover:not(:disabled) {
-            color: #ffffff;
             opacity: 1;
         }
 

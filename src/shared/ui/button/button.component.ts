@@ -1,94 +1,145 @@
-import {
-    type AfterViewInit,
-    ChangeDetectionStrategy,
-    Component,
-    contentChild,
-    type ElementRef,
-    input,
-    output,
-    signal,
-    viewChild,
-    ViewEncapsulation,
-} from '@angular/core';
-import {FormsModule} from '@angular/forms';
+import {ChangeDetectionStrategy, Component, input} from '@angular/core';
+
+export type ButtonType = 'button' | 'reset' | 'submit';
+export type ButtonVariant = 'ghost' | 'primary' | 'secondary';
 
 @Component({
     standalone: true,
     selector: 'app-button',
-    imports: [FormsModule],
     template: `
         <button
-            class="form__button"
-            type="button"
-            (click)="onClick($event, inputElement.value)"
-            [disabled]="disabled()"
+            class="btn"
+            [class.btn--primary]="variant() === 'primary'"
+            [class.btn--secondary]="variant() === 'secondary'"
+            [class.btn--ghost]="variant() === 'ghost'"
+            [class.btn--full]="fullWidth()"
+            [type]="type()"
+            [disabled]="disabled() || loading()"
         >
-            <ng-content />
-        </button>
+            @if (loading()) {
+                <span
+                    class="btn__spinner"
+                    aria-hidden="true"
+                ></span>
+            }
 
-        <input
-            #inputElement
-            type="text"
-        />
+            @if (iconUrl() && !loading()) {
+                <img
+                    class="btn__icon"
+                    [src]="iconUrl()"
+                    width="18"
+                    height="18"
+                    alt=""
+                />
+            }
+
+            <span class="btn__content">
+                <ng-content />
+            </span>
+        </button>
     `,
     styles: `
-        .form__button {
-            border-radius: 8px;
-            background-color: #3a6ff8;
-            color: #fff;
-            padding: 12px 70px;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
+        :host {
+            display: inline-block;
+        }
+
+        :host(.full-width) {
+            display: block;
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 32px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            font-family: inherit;
+            font-size: 15px;
             font-weight: 500;
-            transition: 0.3s ease-in-out;
+            line-height: 1.2;
+            cursor: pointer;
+            transition:
+                background-color 0.2s ease,
+                opacity 0.2s ease,
+                transform 0.1s ease;
         }
 
-        .form__button:hover {
-            opacity: 0.8;
+        .btn--full {
+            width: 100%;
         }
 
-        .form__button:disabled {
-            opacity: 0.6;
+        /* Основная синяя кнопка (как на макете) */
+        .btn--primary {
+            background-color: #4f7df3;
+            color: #ffffff;
+        }
+
+        .btn--primary:hover:not(:disabled) {
+            background-color: #3d6be0;
+        }
+
+        /* Второстепенная кнопка в цвет инпутов */
+        .btn--secondary {
+            background-color: #2b2f3a;
+            color: #ffffff;
+        }
+
+        .btn--secondary:hover:not(:disabled) {
+            background-color: #363b49;
+        }
+
+        /* Прозрачная кнопка */
+        .btn--ghost {
+            background-color: transparent;
+            color: #9ca3af;
+        }
+
+        .btn--ghost:hover:not(:disabled) {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
             cursor: not-allowed;
         }
+
+        .btn__icon {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        .btn__spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
     `,
-    encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.OnPush,
+    host: {'[class.full-width]': 'fullWidth()'},
 })
-export class ButtonComponent implements AfterViewInit {
-    private readonly inputElement =
-        viewChild<ElementRef<HTMLInputElement>>('inputElement');
-
-    private readonly buttonContentElement =
-        contentChild<ElementRef<HTMLElement>>('buttonContent');
-
-    protected readonly value = signal<string>('Click');
-
-    public readonly title = input<string>('');
-    public readonly emitClick = output<Event>();
-    public readonly disabled = input<boolean>(true);
-
-    constructor() {
-        console.info('constructor: ', this.inputElement());
-    }
-
-    public focusInput(): void {
-        this.inputElement()?.nativeElement.focus();
-    }
-
-    public ngAfterViewInit(): void {
-        this.focusInput();
-        // console.info('ngAfterViewInit: ', this.inputElement());
-        console.info(
-            'ngAfterViewInit: ',
-            this.buttonContentElement()?.nativeElement.textContent,
-        );
-    }
-
-    protected onClick(event: Event, inputValue: string): void {
-        console.info(event);
-        console.info('inputValue: ', inputValue);
-        this.emitClick.emit(event);
-    }
+export class ButtonComponent {
+    public readonly type = input<ButtonType>('button');
+    public readonly variant = input<ButtonVariant>('primary');
+    public readonly disabled = input<boolean>(false);
+    public readonly loading = input<boolean>(false);
+    public readonly fullWidth = input<boolean>(false);
+    public readonly iconUrl = input<string | null>(null);
 }
