@@ -1,4 +1,12 @@
 <tui-root>
-    <button type="button">Button</button>
+    <app-button
+        type="button"
+        [disabled]="disabledFromParent()"
+        [title]="buttonTitleFromParent()"
+        (emitClick)="emitClickFromChild($event)"
+    >
+        <span #buttonContent>Кнопка</span>
+    </app-button>
     <router-outlet />
+    <app-input iconUrl="/icons/mail.svg" />
 </tui-root>
