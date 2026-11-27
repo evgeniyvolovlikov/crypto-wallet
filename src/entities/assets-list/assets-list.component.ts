@@ -7,12 +7,20 @@ import {
 } from '@angular/common';
 import {ChangeDetectionStrategy, Component, input} from '@angular/core';
 
+import {LegacyUpperCasePipe} from '../../shared/pipes/legacy-uppercase.pipe';
 import {type IAssetModel} from '../../shared/types/assets.types';
 
 @Component({
     standalone: true,
     selector: 'app-assets-list',
-    imports: [CurrencyPipe, DecimalPipe, NgOptimizedImage, PercentPipe, UpperCasePipe],
+    imports: [
+        CurrencyPipe,
+        DecimalPipe,
+        LegacyUpperCasePipe,
+        NgOptimizedImage,
+        PercentPipe,
+        UpperCasePipe,
+    ],
     template: `
         @if (data(); as asset) {
             <div class="asset__card">
@@ -37,7 +45,8 @@ import {type IAssetModel} from '../../shared/types/assets.types';
                 </div>
 
                 <div class="asset__value">
-                    {{ asset.value | number: '1.0-6' }} {{ asset.assetId | uppercase }}
+                    {{ asset.value | number: '1.0-6' }}
+                    {{ asset.assetId | legacyuppercase: 'uppercase' }}
                 </div>
 
                 <div class="fiat__value">
