@@ -1,0 +1,82 @@
+.rate__card {
+    background-color: #1b2028;
+    border-radius: 15px;
+    color: #fff;
+    width: 250px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto; /* Левая колонка тянется, правая по контенту */
+    align-items: center;
+    row-gap: 24px;
+    column-gap: 12px;
+}
+
+.rate__info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.rate__icon {
+    flex-shrink: 0;
+    background-color: #31353f;
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rate__icon img {
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.rate__name {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.rate__name-full {
+    font-weight: 600;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rate__name-short {
+    font-size: 14px;
+    color: #9e9e9e;
+}
+
+.rate__rate-change {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.rate__value {
+    font-size: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.rate__rate {
+    font-size: 14px;
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+    color: #9e9e9e;
+}
+
+.rate__rate--success {
+    color: #29c36a;
+}
+
+.rate__rate--danger {
+    color: #f46d22;
+}
