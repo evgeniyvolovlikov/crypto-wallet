@@ -1,23 +1,11 @@
-import {
-    computed,
-    Directive,
-    effect,
-    inject,
-    input,
-    TemplateRef,
-    ViewContainerRef,
-} from '@angular/core';
+import {computed, Directive, input} from '@angular/core';
 
-interface AppButtonIconContext {
-    $implicit: string;
-    active: boolean;
-}
-
-@Directive({standalone: true, selector: 'img[appButtonIcon]'})
+@Directive({
+    standalone: true,
+    selector: 'img[appButtonIcon]',
+    host: {'[attr.src]': 'currentUrl() || null'},
+})
 export class ButtonIconDirective {
-    private readonly tpl = inject(TemplateRef<AppButtonIconContext>);
-    private readonly vcr = inject(ViewContainerRef);
-
     public readonly isActive = input<boolean>(false, {alias: 'appButtonIcon'});
     public readonly url = input<string | null>(null);
     public readonly activeUrl = input<string | null>(null);
@@ -29,17 +17,4 @@ export class ButtonIconDirective {
 
         return active ? (activeSrc ?? defaultSrc ?? '') : (defaultSrc ?? activeSrc ?? '');
     });
-
-    constructor() {
-        const viewRef = this.vcr.createEmbeddedView(this.tpl, {
-            $implicit: this.currentUrl(),
-            active: this.isActive(),
-        });
-
-        effect(() => {
-            viewRef.context.$implicit = this.currentUrl();
-            viewRef.context.active = this.isActive();
-            viewRef.markForCheck();
-        });
-    }
 }

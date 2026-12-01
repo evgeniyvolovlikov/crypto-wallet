@@ -1,3 +1,8 @@
+:host {
+    display: block;
+    min-width: 0;
+}
+
 .header {
     display: flex;
     align-items: center;
@@ -45,6 +50,7 @@
 
     &__action {
         flex: 1;
+        min-width: 0;
         display: flex;
         justify-content: center;
         max-width: 480px;
@@ -96,8 +102,11 @@
         }
 
         &--notification img {
+            display: block;
+            flex-shrink: 0;
             width: 20px;
             height: 20px;
+            object-fit: contain;
         }
     }
 
@@ -130,19 +139,20 @@
         &:hover {
             background-color: rgba(255, 255, 255, 0.05);
         }
+    }
 
-        &::after {
-            content: '';
-            display: block;
-            width: 12px;
-            height: 12px;
-            background: url('/icons/shevron.svg') no-repeat center / contain;
-            opacity: 0.6;
-            transition: transform 0.2s ease;
-        }
+    &__chevron {
+        display: block;
+        flex-shrink: 0;
+        width: 12px;
+        height: 12px;
+        object-fit: contain;
+        opacity: 0.6;
     }
 
     &__avatar {
+        display: block;
+        flex-shrink: 0;
         width: 32px;
         height: 32px;
         border-radius: 50%;

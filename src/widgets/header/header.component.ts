@@ -1,8 +1,8 @@
-import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, inject} from '@angular/core';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {Title} from '@angular/platform-browser';
-import {ActivatedRoute, NavigationEnd, Router} from '@angular/router';
-import {filter, map, of, startWith, switchMap} from 'rxjs';
+import {ActivatedRoute, NavigationEnd, PRIMARY_OUTLET, Router} from '@angular/router';
+import {filter, map, startWith} from 'rxjs';
 
 import {FAKE_PROFILE} from '../../shared/consts/profile.mock';
 import {SearchInputComponent} from '../../shared/ui/search-input/search-input.component';
@@ -19,14 +19,15 @@ import {SearchInputComponent} from '../../shared/ui/search-input/search-input.co
                 </h1>
             </div>
 
-            <div class="header__action">
-                @if (isShowSearch()) {
+            @if (isShowSearch()) {
+                <div class="header__action">
                     <app-search-input
+                        type="search"
                         [value]="searchValue()"
                         (controlValue)="onInputChange($event)"
                     />
-                }
-            </div>
+                </div>
+            }
 
             <div class="header__buttons">
                 <button
@@ -35,7 +36,7 @@ import {SearchInputComponent} from '../../shared/ui/search-input/search-input.co
                     aria-label="Уведомления"
                 >
                     <img
-                        src="icons/notification.svg"
+                        src="/icons/notification.svg"
                         alt=""
                         width="20"
                         height="20"
@@ -46,8 +47,9 @@ import {SearchInputComponent} from '../../shared/ui/search-input/search-input.co
                 <button
                     type="button"
                     class="header__profile"
+                    aria-label="Профиль пользователя"
                 >
-                    @if (profileData().avatar; as avatarUrl) {
+                    @if (profileData.avatar; as avatarUrl) {
                         <img
                             class="header__avatar"
                             [src]="avatarUrl"
@@ -57,8 +59,15 @@ import {SearchInputComponent} from '../../shared/ui/search-input/search-input.co
                         />
                     }
                     <span class="header__username">
-                        {{ profileData().firstName }} {{ profileData().lastName }}
+                        {{ profileData.firstName }} {{ profileData.lastName }}
                     </span>
+                    <img
+                        class="header__chevron"
+                        src="/icons/shevron.svg"
+                        alt=""
+                        width="12"
+                        height="12"
+                    />
                 </button>
             </div>
         </header>
@@ -71,52 +80,43 @@ export class HeaderComponent {
     private readonly router = inject(Router);
     private readonly route = inject(ActivatedRoute);
 
-    // Выносим общий поток получения самого глубокого активного роута
-    private readonly activeRoute$ = this.router.events.pipe(
-        startWith(null),
-        filter((event) => event === null || event instanceof NavigationEnd),
-        map(() => {
-            let currentRoute = this.route;
+    private readonly activeRoute = toSignal(
+        this.router.events.pipe(
+            filter((event) => event instanceof NavigationEnd),
+            startWith(null),
+            map(() => {
+                let route = this.router.routerState.snapshot.root;
+                let child = route.children.find(({outlet}) => outlet === PRIMARY_OUTLET);
 
-            while (currentRoute.firstChild) {
-                currentRoute = currentRoute.firstChild;
-            }
+                while (child) {
+                    route = child;
+                    child = route.children.find(({outlet}) => outlet === PRIMARY_OUTLET);
+                }
 
-            return currentRoute;
-        }),
-    );
-
-    protected readonly profileData = toSignal(of(FAKE_PROFILE), {
-        initialValue: FAKE_PROFILE,
-    });
-
-    protected readonly title = toSignal(
-        this.activeRoute$.pipe(
-            map(
-                (activeRoute) =>
-                    activeRoute.snapshot.title ?? this.titleService.getTitle(),
-            ),
+                return route;
+            }),
         ),
-        {initialValue: this.titleService.getTitle()},
+        {requireSync: true},
     );
 
-    protected readonly isShowSearch = toSignal(
-        this.activeRoute$.pipe(
-            switchMap((activeRoute) => activeRoute.data),
-            map((data) => Boolean(data['isShowSearch'])),
-        ),
-        {initialValue: false},
+    protected readonly profileData = FAKE_PROFILE;
+
+    protected readonly title = computed(
+        () => this.activeRoute().title ?? this.titleService.getTitle(),
     );
 
-    protected readonly searchValue = toSignal(
-        this.route.queryParamMap.pipe(map((params) => params.get('q') ?? '')),
-        {initialValue: ''},
+    protected readonly isShowSearch = computed(
+        () => this.activeRoute().data['isShowSearch'] === true,
+    );
+
+    protected readonly searchValue = computed(
+        () => this.activeRoute().queryParamMap.get('q') ?? '',
     );
 
     protected onInputChange(query: string): void {
         const trimmed = query.trim();
 
-        this.router.navigate([], {
+        void this.router.navigate([], {
             relativeTo: this.route,
             queryParams: {q: trimmed || null},
             queryParamsHandling: 'merge',
