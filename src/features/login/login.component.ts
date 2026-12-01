@@ -67,7 +67,6 @@ export class LoginComponent {
 
     protected onSubmit(event: Event): void {
         event.preventDefault();
-        console.info({email: this.email(), password: this.password()});
         this.router.navigate([routePaths.PRIVATE], {queryParams: {from: 'login'}});
     }
 }

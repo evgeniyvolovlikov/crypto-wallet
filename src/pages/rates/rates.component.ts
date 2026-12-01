@@ -1,15 +1,7 @@
-import {
-    ChangeDetectionStrategy,
-    Component,
-    computed,
-    DestroyRef,
-    inject,
-    type OnInit,
-    signal,
-} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, inject} from '@angular/core';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {ActivatedRoute} from '@angular/router';
-import {map} from 'rxjs';
+import {delay, map, of} from 'rxjs';
 
 import {RateComponent} from '../../entities/rates-list/rates-list.component';
 import {FAKE_RATES} from '../../shared/consts/rates.mock';
@@ -37,12 +29,14 @@ import {type IRateModel} from '../../shared/types/rates.types';
     styleUrl: './rates.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RatesComponent implements OnInit {
+export class RatesComponent {
     private readonly route = inject(ActivatedRoute);
-    private readonly destroyRef = inject(DestroyRef);
+    private readonly loadedRates = toSignal(of(FAKE_RATES).pipe(delay(1000)), {
+        initialValue: null,
+    });
 
-    protected readonly rates = signal<IRateModel[]>([]);
-    protected readonly isLoading = signal(true);
+    protected readonly rates = computed<IRateModel[]>(() => this.loadedRates() ?? []);
+    protected readonly isLoading = computed(() => this.loadedRates() === null);
 
     protected readonly searchQuery = toSignal(
         this.route.queryParamMap.pipe(
@@ -63,13 +57,4 @@ export class RatesComponent implements OnInit {
               )
             : list;
     });
-
-    public ngOnInit(): void {
-        const timerId = setTimeout(() => {
-            this.rates.set(FAKE_RATES);
-            this.isLoading.set(false);
-        }, 1000);
-
-        this.destroyRef.onDestroy(() => clearTimeout(timerId));
-    }
 }

@@ -12,6 +12,7 @@ import {ChangeDetectionStrategy, Component, input, model, output} from '@angular
                 class="search-input__field"
                 [type]="type()"
                 [placeholder]="placeholder()"
+                [attr.aria-label]="placeholder() || 'Поиск'"
                 [disabled]="disabled()"
                 [value]="value()"
                 (input)="onInput($event)"
@@ -43,7 +44,7 @@ import {ChangeDetectionStrategy, Component, input, model, output} from '@angular
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchInputComponent {
-    public readonly iconUrl = input<string>('icons/search.svg');
+    public readonly iconUrl = input<string>('/icons/search.svg');
     public readonly type = input<'email' | 'search' | 'text'>('text');
     public readonly placeholder = input<string>('Поиск...');
     public readonly disabled = input<boolean>(false);
