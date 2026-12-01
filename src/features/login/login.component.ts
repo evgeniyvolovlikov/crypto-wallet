@@ -1,21 +1,17 @@
 import {Component, inject, signal} from '@angular/core';
 import {Router} from '@angular/router';
+import {catchError, EMPTY, take, tap} from 'rxjs';
 
 import {routePaths} from '../../app/model/routes/route-paths';
+import {AuthService} from '../../shared/services/auth.service';
 import {ButtonComponent} from '../../shared/ui/button/button.component';
 import {InputComponent} from '../../shared/ui/input/input.component';
-
-export interface LoginCredentials {
-    email: string;
-    password: string;
-}
 
 @Component({
     selector: 'app-login',
     imports: [ButtonComponent, InputComponent],
     template: `
         <div class="auth-layout">
-            <!-- Левая часть с графикой и лого -->
             <div class="auth-banner">
                 <div class="logo">
                     <span class="logo-icon">∞</span>
@@ -37,6 +33,7 @@ export interface LoginCredentials {
                                 placeholder="Email"
                                 iconUrl="/icons/mail.svg"
                                 [(value)]="email"
+                                (valueChange)="clearError()"
                             />
                         </div>
                         <div class="input-group">
@@ -45,8 +42,14 @@ export interface LoginCredentials {
                                 placeholder="Пароль"
                                 iconUrl="/icons/lock.svg"
                                 [(value)]="password"
+                                (valueChange)="clearError()"
                             />
                         </div>
+
+                        @if (error()) {
+                            <div class="login__form--errors">{{ error() }}</div>
+                        }
+
                         <app-button
                             [fullWidth]="true"
                             type="submit"
@@ -61,12 +64,46 @@ export interface LoginCredentials {
     styleUrl: './login.component.scss',
 })
 export class LoginComponent {
-    public readonly router = inject(Router);
+    private readonly _authService = inject(AuthService);
+    private readonly _router = inject(Router);
+
     public readonly email = signal<string>('');
     public readonly password = signal<string>('');
+    public readonly error = signal<string | null>(null);
+
+    protected clearError(): void {
+        if (this.error()) {
+            this.error.set(null);
+        }
+    }
 
     protected onSubmit(event: Event): void {
         event.preventDefault();
-        this.router.navigate([routePaths.PRIVATE], {queryParams: {from: 'login'}});
+
+        const emailValue = this.email().trim();
+        const passwordValue = this.password();
+
+        if (!emailValue || !passwordValue) {
+            this.error.set('Введите email и пароль');
+
+            return;
+        }
+
+        this._authService
+            .$login(emailValue, passwordValue)
+            .pipe(
+                take(1),
+                tap(() => {
+                    this._router.navigate([routePaths.PRIVATE], {
+                        queryParams: {from: 'login'},
+                    });
+                }),
+                catchError((err: Error) => {
+                    this.error.set(err.message || 'Ошибка авторизации');
+
+                    return EMPTY;
+                }),
+            )
+            .subscribe();
     }
 }

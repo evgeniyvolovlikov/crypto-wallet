@@ -1,8 +1,10 @@
-import {ChangeDetectionStrategy, Component, signal} from '@angular/core';
-import {RouterLink, RouterLinkActive} from '@angular/router';
+import {ChangeDetectionStrategy, Component, inject, signal} from '@angular/core';
+import {Router, RouterLink, RouterLinkActive} from '@angular/router';
+import {take, tap} from 'rxjs';
 
 import {routePaths} from '../../app/model/routes/route-paths';
 import {NAV_CONST} from '../../shared/consts/sidebar.routes';
+import {AuthService} from '../../shared/services/auth.service';
 import {ButtonComponent} from '../../shared/ui/button/button.component';
 
 @Component({
@@ -13,7 +15,7 @@ import {ButtonComponent} from '../../shared/ui/button/button.component';
         <!-- Мобильная верхняя шапка -->
         <header class="mobile-bar">
             <a
-                routerLink="/private/dashboard"
+                [routerLink]="['/', routePaths.PRIVATE, routePaths.DASHBOARD]"
                 class="logo"
                 (click)="closeMenu()"
             >
@@ -126,6 +128,9 @@ import {ButtonComponent} from '../../shared/ui/button/button.component';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SidebarComponent {
+    private readonly authService = inject(AuthService);
+    private readonly router = inject(Router);
+
     protected readonly routePaths = routePaths;
     protected readonly navItems = NAV_CONST;
     protected readonly isOpen = signal<boolean>(false);
@@ -140,5 +145,15 @@ export class SidebarComponent {
 
     protected onLogout(): void {
         this.closeMenu();
+
+        this.authService
+            .$logout()
+            .pipe(
+                take(1),
+                tap(() => {
+                    this.router.navigate([`/${routePaths.PUBLIC}/${routePaths.LOGIN}`]);
+                }),
+            )
+            .subscribe();
     }
 }

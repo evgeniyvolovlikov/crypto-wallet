@@ -9,21 +9,10 @@
         sans-serif;
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family:
-        'Inter',
-        -apple-system,
-        BlinkMacSystemFont,
-        sans-serif;
-}
-
 .auth-layout {
     display: flex;
     min-height: 100vh;
-    background-color: #161822; /* Тёмный фон правой части */
+    background-color: #161822;
     color: #ffffff;
 }
 
@@ -69,7 +58,6 @@
     align-items: center;
 }
 
-/* Адаптив для мобильных */
 @media (max-width: 768px) {
     .auth-banner {
         display: none;
@@ -89,40 +77,8 @@
     gap: 14px;
 }
 
-.input-group input {
-    width: 100%;
-    padding: 12px 16px;
-    background-color: #212432;
-    border: 1px solid #2e3244;
-    border-radius: 8px;
-    color: #ffffff;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s;
-}
-
-.input-group input::placeholder {
-    color: #6c728a;
-}
-
-.input-group input:focus {
-    border-color: #4f7df3;
-}
-
-.btn-primary {
-    margin-top: 8px;
-    align-self: center;
-    padding: 10px 32px;
-    background-color: #4f7df3;
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.btn-primary:hover {
-    background-color: #3d6be0;
+.login__form--errors {
+    color: #ff5c5c;
+    font-size: 13px;
+    text-align: center;
 }
