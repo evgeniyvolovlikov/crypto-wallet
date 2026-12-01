@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, input} from '@angular/core';
+import {ChangeDetectionStrategy, Component, input, output} from '@angular/core';
 
 import {ButtonIconDirective} from '../../directives/button-icon.directive';
 
@@ -18,6 +18,7 @@ export type ButtonVariant = 'ghost' | 'primary' | 'secondary';
             [class.btn--full]="fullWidth()"
             [type]="type()"
             [disabled]="disabled() || loading()"
+            (click)="handleClick($event)"
         >
             @if (loading()) {
                 <span
@@ -161,4 +162,11 @@ export class ButtonComponent {
     public readonly iconUrl = input<string | null>(null);
     public readonly activeIconUrl = input<string | null>(null);
     public readonly active = input<boolean>(false);
+    public readonly clicked = output<MouseEvent>();
+
+    public handleClick(event: MouseEvent): void {
+        if (!this.disabled() && !this.loading()) {
+            this.clicked.emit(event);
+        }
+    }
 }

@@ -22,7 +22,8 @@ import {type IAssetModel} from '../../shared/types/assets.types';
         UpperCasePipe,
     ],
     template: `
-        @if (data(); as asset) {
+        @let asset = data();
+        @if (asset) {
             <div class="asset__card">
                 <div class="asset__info">
                     <div class="asset__icon">
@@ -88,5 +89,5 @@ import {type IAssetModel} from '../../shared/types/assets.types';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AssetListComponent {
-    public readonly data = input<IAssetModel | null>(null);
+    public readonly data = input.required<IAssetModel>();
 }

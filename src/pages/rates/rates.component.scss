@@ -1,0 +1,41 @@
+.rates {
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 20px;
+
+        @media (max-width: 480px) {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+    }
+
+    &__status {
+        padding: 40px 0;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 15px;
+    }
+}
+
+.rates__title {
+    margin: 0 0 24px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.rates-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.rates-empty {
+    grid-column: 1 / -1;
+    padding: 2rem;
+    text-align: center;
+    color: #9e9e9e;
+    background-color: #1b2028;
+    border-radius: 15px;
+}

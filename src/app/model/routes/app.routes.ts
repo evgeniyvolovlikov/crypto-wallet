@@ -15,8 +15,15 @@ export const routes: Routes = [
         path: routePaths.PUBLIC,
         component: PublicLayoutComponent,
         children: [
-            {path: routePaths.LOGIN, component: LoginComponent},
-            {path: routePaths.ALL, redirectTo: routePaths.LOGIN},
+            {
+                path: routePaths.LOGIN,
+                title: 'Авторизация',
+                component: LoginComponent,
+            },
+            {
+                path: routePaths.ALL,
+                redirectTo: routePaths.LOGIN,
+            },
         ],
     },
     {
@@ -31,20 +38,29 @@ export const routes: Routes = [
             },
             {
                 path: routePaths.DASHBOARD,
+                title: 'Главная',
                 component: DashboardComponent,
+                data: {isShowSearch: false},
             },
             {
                 path: routePaths.ASSETS,
+                title: 'Мои ассеты',
                 component: AssetsComponent,
+                data: {isShowSearch: false},
             },
             {
                 path: routePaths.EXCHANGE,
+                title: 'Обмен',
                 component: ExchangeComponent,
+                data: {isShowSearch: false},
             },
             {
                 path: routePaths.RATES,
+                title: 'Курсы валют',
                 component: RatesComponent,
+                data: {isShowSearch: true},
             },
+
             // Wildcard '**' всегда должен быть последним в списке!
             {
                 path: routePaths.ALL,

@@ -1,0 +1,27 @@
+.assets__title {
+    margin: 0 0 24px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.assets-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.assets-empty {
+    grid-column: 1 / -1;
+    padding: 2rem;
+    text-align: center;
+    color: #9e9e9e;
+    background-color: #1b2028;
+    border-radius: 12px;
+}
+
+@media (max-width: 992px) {
+    .assets-list {
+        grid-template-columns: 1fr;
+    }
+}

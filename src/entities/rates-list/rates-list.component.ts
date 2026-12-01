@@ -9,7 +9,8 @@ import {type IRateModel} from '../../shared/types/rates.types';
     selector: 'app-rate', // Поменял на app-rate под имя класса RateComponent
     imports: [LegacyUpperCasePipe, NgOptimizedImage, PercentPipe],
     template: `
-        @if (data(); as rate) {
+        @let rate = data();
+        @if (rate) {
             <div class="rate__card">
                 <div class="rate__info">
                     <div class="rate__icon">
@@ -68,5 +69,5 @@ import {type IRateModel} from '../../shared/types/rates.types';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RateComponent {
-    public readonly data = input<IRateModel | null>(null);
+    public readonly data = input.required<IRateModel>();
 }

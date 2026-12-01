@@ -1,0 +1,37 @@
+:host {
+    display: flex;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #1b1e28;
+    color: #ffffff;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+}
+
+.layout-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0 36px;
+    overflow-y: auto;
+
+    @media (max-width: 768px) {
+        padding: 0 16px;
+        overflow-y: visible;
+    }
+}
+
+.content {
+    flex: 1;
+    padding-bottom: 32px;
+
+    @media (max-width: 768px) {
+        padding-bottom: 20px;
+    }
+}
